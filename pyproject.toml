@@ -1,0 +1,10 @@
+[project]
+name = "pilot"
+version = "0.0.1"
+description = "Computer-use agent: goal -> look at the screen -> act -> done. Drives a browser or a whole desktop (Linux/COSMIC and Windows)."
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

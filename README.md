@@ -32,6 +32,24 @@ goal → snapshot (accessibility tree with element refs + screenshot) → model 
 - **pilot** is the brain and the MCP server. It picks the PC you used last
   (presence, like `talk`'s speech relay) unless told otherwise.
 
+## Overlay (optional)
+
+With `--overlay`, a click-through, always-on-top layer draws a cursor labeled
+**Claude**, outlines the element about to be touched and shows a one-line
+caption ("clicking Save"). The system has one real pointer, so:
+
+- Accessibility actions (AT-SPI / UI Automation) press buttons and fill fields
+  without touching the user's mouse; the overlay cursor only shows where.
+- Pixel clicks borrow the real pointer: jump, click, put it back (< 1 s). If
+  the user moves the mouse mid-action, pilot pauses.
+
+## Install
+
+- **Windows**: one installer, per user, no admin.
+- **Linux**: one command. It asks for sudo once (uinput udev rule), installs a
+  user service and prints the line to add pilot to your MCP client.
+- `pilot setup` writes the MCP client config and the token for you.
+
 ## Safety
 
 - Every action is logged with its screenshot.
